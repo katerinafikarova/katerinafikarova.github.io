@@ -135,6 +135,8 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .deck-timer { font-variant-numeric: tabular-nums; min-width: 4rem; }
 .deck-timer[aria-pressed="true"] { background: var(--claret); color: var(--pink); }
 .deck-timer.over { background: var(--pink); }
+.deck-fs { display: grid; place-items: center; padding: 0; width: 2.6rem; }
+.deck-fs[aria-pressed="true"] { background: var(--claret); color: var(--pink); }
 .deck-count { font-size: .9rem; font-variant-numeric: tabular-nums; padding: 0 .4rem; }
 .deck-home { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; }
 .deck-home .star { width: 1.6rem; height: 1.38rem; }
