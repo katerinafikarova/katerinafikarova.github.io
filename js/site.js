@@ -7,7 +7,9 @@
   };
   const qLang = new URLSearchParams(location.search).get("lang");
   if (qLang === "en" || qLang === "cs") store.set(qLang);
-  const lang = (qLang || store.get()) === "en" ? "en" : "cs";
+  // stránka může mít vlastní výchozí jazyk (prezentace je primárně anglicky)
+  const pageDefault = document.documentElement.dataset.defaultLang;
+  const lang = (qLang || pageDefault || store.get()) === "en" ? "en" : "cs";
   const EN = lang === "en" ? window.EN || {} : null;
   document.documentElement.lang = lang;
 
