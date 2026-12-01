@@ -63,7 +63,17 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 
 /* --- 2–4: projekty --- */
 .slide-project { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
-.slide-project:nth-of-type(odd) { background: var(--white); }
+.slide-white { background: var(--white); }
+.slide-pink { background: var(--pink); }
+.slide-claret { background: var(--claret); color: var(--white); }
+.slide-claret .deck-kicker { background: var(--pink); color: var(--claret); }
+.slide-claret .faded { color: var(--pink); }
+.slide-claret .deck-label, .slide-claret .deck-what { color: var(--on-dark); }
+.slide-claret .deck-roles li { border-color: var(--pink); color: var(--white); }
+.slide-claret .deck-roles li::before { color: var(--pink); }
+.slide-claret a { color: var(--pink); }
+.slide-claret :focus-visible { outline-color: var(--pink); }
+.slide-pink .deck-roles li { background: var(--white); border-color: var(--white); }
 .deck-img { margin: 0; height: min(78vh, 52rem); border-radius: var(--r-xl); overflow: hidden; background: var(--panel); }
 .deck-img img { width: 100%; height: 100%; object-fit: cover; }
 .deck-kicker {
@@ -79,6 +89,47 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .deck-pills { list-style: none; margin: .2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .deck-pills li { padding: .4rem 1rem; border-radius: 999px; border: 1.5px solid var(--claret); font-size: clamp(.95rem, 1.3vw, 1.2rem); font-weight: 500; }
 .deck-more { display: inline-block; margin-top: clamp(1rem, 3vh, 1.75rem); font-weight: 500; }
+
+/* plakátové projektové slidy: hook, co to je, můj podíl, proč jsem pyšná */
+.deck-kicker { transform: rotate(-2deg); transform-origin: left center; }
+.deck-hook { font-size: clamp(2.4rem, 4.6vw, 4.9rem); line-height: .98; letter-spacing: -0.045em; margin: 0 0 clamp(.9rem, 2.4vh, 1.5rem); }
+.deck-hook .faded { display: block; }
+.deck-what { margin: 0 0 clamp(.9rem, 2.4vh, 1.5rem); font-size: clamp(1.15rem, 1.6vw, 1.55rem); line-height: 1.3; max-width: 32ch; color: var(--muted); }
+.deck-label { margin: 0 0 .55rem; font-size: clamp(.95rem, 1.15vw, 1.1rem); font-weight: 600; color: var(--muted); }
+.deck-roles { list-style: none; margin: 0 0 clamp(.9rem, 2.4vh, 1.5rem); padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; max-width: 34rem; }
+.deck-roles li { padding: .4rem 1rem .4rem .8rem; border-radius: 999px; border: 1.5px solid var(--claret); font-size: clamp(1rem, 1.35vw, 1.25rem); font-weight: 500; }
+.deck-roles li::before { content: "✓ "; font-weight: 600; }
+.deck-proud { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.55rem); line-height: 1.3; max-width: 32ch; }
+.deck-proud strong { font-weight: 600; }
+.deck-handles { margin: clamp(.8rem, 2vh, 1.2rem) 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: clamp(1rem, 1.3vw, 1.2rem); font-weight: 500; }
+
+/* štítky přes fotku */
+.deck-img { position: relative; }
+.deck-img-ct { background: #e0e0e0; }
+.deck-img-ct img { object-position: center 55%; }
+.deck-rec {
+  position: absolute; top: clamp(.9rem, 2vw, 1.5rem); left: clamp(.9rem, 2vw, 1.5rem);
+  display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem; border-radius: 999px;
+  background: #0a0a0a; color: var(--white); font-weight: 600; font-size: clamp(.95rem, 1.3vw, 1.2rem); letter-spacing: .08em;
+}
+.deck-rec::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: #ff3b3b; }
+.deck-sticker {
+  position: absolute; right: clamp(.9rem, 2vw, 1.5rem); bottom: clamp(.9rem, 2vw, 1.5rem);
+  padding: .6rem 1.2rem; border-radius: 999px; background: var(--claret); color: var(--pink);
+  font-weight: 600; font-size: clamp(1rem, 1.4vw, 1.3rem); transform: rotate(-4deg);
+  box-shadow: 0 10px 30px -10px rgba(103, 6, 38, .5);
+}
+
+/* jeden nástup textu při příchodu na slide */
+@media (prefers-reduced-motion: no-preference) {
+  .slide-project .deck-text > * { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .slide-project .deck-text > .deck-kicker { transform: translateY(18px) rotate(-2deg); }
+  .slide-project.is-in .deck-text > * { opacity: 1; transform: none; }
+  .slide-project.is-in .deck-text > .deck-kicker { transform: rotate(-2deg); }
+  .slide-project.is-in .deck-text > :nth-child(2) { transition-delay: .08s; }
+  .slide-project.is-in .deck-text > :nth-child(3) { transition-delay: .16s; }
+  .slide-project.is-in .deck-text > :nth-child(n+4) { transition-delay: .24s; }
+}
 
 /* GymRoom: původní → nové logo */
 .deck-logos {
