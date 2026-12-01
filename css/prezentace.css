@@ -1,5 +1,5 @@
 /* =========================================================
-   Prezentace „First impressions“ — 5 slidů, čitelné z dálky
+   Prezentace „First impressions“ — 6 slidů, čitelné z dálky
    Ovládání: šipky / mezerník, T = časomíra, F = celá obrazovka
    ========================================================= */
 html:has(.deck-page) { scroll-snap-type: y mandatory; }
@@ -18,57 +18,54 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
   overflow: hidden;
 }
 
-/* --- 1: vizitka + představení --- */
-.slide-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--pink); }
-.slide-intro::before {
-  content: ""; position: absolute; inset: -10%; z-index: -1;
-  background:
-    radial-gradient(22% 30% at 88% 18%, rgba(103, 6, 38, .55), transparent 70%),
-    radial-gradient(28% 34% at 70% 88%, #ff7f97, transparent 70%),
-    radial-gradient(30% 36% at 8% 12%, #ffe3e7, transparent 70%);
-  filter: blur(24px);
+/* černobílá verze: tokeny webu přepnuté na černou a bílou, ať se nebijí s videi a logy */
+.deck-page {
+  --claret: #0a0a0a; --pink: #ffffff; --muted: #4d4d4d; --faded: #6b6b6b;
+  --bg: #ffffff; --on-dark: #d4d4d4; --panel: #f0f0f0;
 }
-.bizcard {
-  aspect-ratio: 85 / 55;
-  width: min(100%, 34rem);
-  justify-self: center;
-  background: var(--bg);
-  color: var(--claret);
-  border-radius: 1.25rem;
-  padding: clamp(1.25rem, 2.6vw, 2.2rem);
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: .8rem;
-  box-shadow: 0 30px 60px -20px rgba(103, 6, 38, .45);
-  transform: rotate(-3deg);
-  position: relative;
-}
-.bizcard-ant { position: absolute; top: clamp(1.25rem, 2.6vw, 2.2rem); right: clamp(1.25rem, 2.6vw, 2.2rem); width: clamp(2.6rem, 4vw, 3.6rem); height: clamp(2.24rem, 3.45vw, 3.1rem); }
-.bizcard-name { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-.bizcard-role { margin: .3rem 0 0; font-size: clamp(.75rem, 1vw, .95rem); color: var(--muted); max-width: 22ch; }
-.bizcard-claim { margin: 0; align-self: end; font-size: clamp(1rem, 1.6vw, 1.4rem); font-weight: 500; line-height: 1.2; max-width: 20ch; }
-.bizcard-contact { margin: 0; font-size: clamp(.72rem, .95vw, .9rem); color: var(--muted); line-height: 1.5; }
+.slide-white { background: #fff; color: #0a0a0a; }
+.slide-black { background: #0a0a0a; color: #fff; }
+.slide-black .deck-kicker { background: #fff; color: #0a0a0a; }
+.slide-black .faded { color: #9a9a9a; }
+.slide-black .deck-label, .slide-black .deck-what { color: #c8c8c8; }
+.slide-black .deck-roles li { border-color: #fff; color: #fff; }
+.slide-black a { color: #fff; }
+.slide-black :focus-visible { outline-color: #fff; }
+.slide-black .deck-logos { outline: 1px solid #3a3a3a; outline-offset: -1px; }
 
+/* svislá videa (bez zvuku) */
+.reel { margin: 0; position: relative; border-radius: var(--r-lg); overflow: hidden; background: #1a1a1a; min-height: 0; }
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel-tall { height: min(76vh, 50rem); aspect-ratio: 443 / 735; justify-self: center; }
+.reel-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; height: min(78vh, 52rem); min-width: 0; }
+.reel-row .reel { height: 100%; }
+.reel-row .reel:nth-child(2) { transform: translateY(3%); }
+
+/* --- 1: fun fact --- */
+.slide-fact { grid-template-columns: minmax(0, 1fr) auto; }
+.fact-hook { font-size: clamp(2.6rem, 5vw, 5.2rem); line-height: 1; letter-spacing: -0.045em; max-width: 15ch; margin: 0 0 clamp(1.4rem, 5vh, 3rem); }
+.fact-line { margin: 0; font-size: clamp(1.9rem, 3.4vw, 3.4rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; }
+.fact-strong { font-weight: 600; }
+.fact-small { margin: clamp(1rem, 3vh, 1.6rem) 0 0; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.3; color: #c8c8c8; max-width: 34ch; }
+[data-step] { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; }
+[data-step].shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { [data-step] { transition: none; transform: none; } }
+
+/* --- 2: představení --- */
+.slide-intro { grid-template-columns: auto minmax(0, 1fr); }
+.intro-name { font-size: clamp(2.8rem, 5.4vw, 5.6rem); line-height: 1; letter-spacing: -0.045em; margin: 0 0 clamp(.8rem, 2.4vh, 1.6rem); }
+.handshake-punch { font-weight: 600; }
 .handshake h1 { font-size: clamp(2.8rem, 5.4vw, 5.6rem); margin-bottom: clamp(.8rem, 2.4vh, 1.6rem); }
 .handshake-text { font-size: clamp(1.2rem, 1.9vw, 1.85rem); line-height: 1.32; letter-spacing: -0.01em; max-width: 30ch; margin: 0 0 .8em; }
 .handshake-text strong { font-weight: 600; }
 .handshake-note {
   display: flex; align-items: center; gap: 1.1rem; margin: 0; max-width: 40ch;
-  padding: .8rem 1.2rem .8rem .8rem; border-radius: var(--r-lg); background: var(--white);
-  color: var(--claret); box-shadow: 0 14px 30px -18px rgba(103, 6, 38, .45);
+  padding: .8rem 1.2rem .8rem .8rem; border-radius: var(--r-lg); background: #fff;
+  color: #0a0a0a; border: 1.5px solid #0a0a0a;
 }
 .handshake-note img { flex: none; width: auto; height: clamp(7rem, 17vh, 10rem); }
 .handshake-note figcaption { display: grid; gap: .5rem; font-size: clamp(1rem, 1.45vw, 1.35rem); line-height: 1.35; }
 .handshake-note small { font-size: .75rem; color: var(--muted); }
-
-/* úvod: fotka + vizitka přes ni */
-.intro-visual { display: grid; align-content: center; min-width: 0; }
-.intro-photo {
-  margin: 0; width: min(72%, 25rem); aspect-ratio: 1; justify-self: start; border-radius: var(--r-xl); overflow: hidden;
-  transform: rotate(4deg); box-shadow: 0 30px 60px -20px rgba(103, 6, 38, .45);
-}
-.intro-photo img { width: 100%; height: 100%; object-fit: cover; }
-.intro-visual .bizcard { width: min(78%, 27rem); justify-self: end; margin-top: -24%; z-index: 1; }
 
 /* --- 2–4: projekty --- */
 .deck-collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr); gap: .75rem; height: min(78vh, 52rem); min-width: 0; }
@@ -78,17 +75,6 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .deck-collage-side > :first-child { grid-column: 1; grid-row: 1 / -1; }
 .deck-collage-side .deck-logos { padding: clamp(1rem, 2vw, 1.75rem); }
 .slide-project { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
-.slide-white { background: var(--white); }
-.slide-pink { background: var(--pink); }
-.slide-claret { background: var(--claret); color: var(--white); }
-.slide-claret .deck-kicker { background: var(--pink); color: var(--claret); }
-.slide-claret .faded { color: var(--pink); }
-.slide-claret .deck-label, .slide-claret .deck-what { color: var(--on-dark); }
-.slide-claret .deck-roles li { border-color: var(--pink); color: var(--white); }
-.slide-claret .deck-roles li::before { color: var(--pink); }
-.slide-claret a { color: var(--pink); }
-.slide-claret :focus-visible { outline-color: var(--pink); }
-.slide-pink .deck-roles li { background: var(--white); border-color: var(--white); }
 .deck-img { margin: 0; height: min(78vh, 52rem); border-radius: var(--r-xl); overflow: hidden; background: var(--panel); }
 .deck-img img { width: 100%; height: 100%; object-fit: cover; }
 .deck-kicker {
@@ -132,7 +118,7 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
   position: absolute; right: clamp(.9rem, 2vw, 1.5rem); bottom: clamp(.9rem, 2vw, 1.5rem);
   padding: .6rem 1.2rem; border-radius: 999px; background: var(--claret); color: var(--pink);
   font-weight: 600; font-size: clamp(1rem, 1.4vw, 1.3rem); transform: rotate(-4deg);
-  box-shadow: 0 10px 30px -10px rgba(103, 6, 38, .5);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .35);
 }
 
 /* jeden nástup textu při příchodu na slide */
@@ -170,7 +156,7 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .deck-ar-on-img {
   position: absolute; left: clamp(.75rem, 1.5vw, 1.25rem); bottom: clamp(.75rem, 1.5vw, 1.25rem); margin: 0;
   padding: .6rem .6rem .6rem .6rem; padding-right: 1.2rem; border-radius: 999px; background: var(--white);
-  box-shadow: 0 10px 30px -10px rgba(103, 6, 38, .5);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .35);
 }
 .deck-ar-on-img { flex-wrap: nowrap; max-width: calc(100% - 1.5rem); }
 .deck-ar-on-img .deck-url { color: var(--claret); white-space: nowrap; font-size: clamp(.9rem, 1.2vw, 1.15rem); }
@@ -195,7 +181,7 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
   100% { right: clamp(1.25rem, 6vw, 6rem); transform: scaleX(-1); }
 }
 .slide-contact h2 { font-size: clamp(3rem, 7vw, 7rem); line-height: .95; letter-spacing: -0.045em; }
-.slide-contact h2 .faded { display: block; color: var(--pink); }
+.slide-contact h2 .faded { display: block; color: #9a9a9a; }
 .deck-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-size: clamp(1.2rem, 2vw, 1.9rem); }
 .deck-contact a { color: var(--white); text-decoration-color: rgba(255, 189, 197, .6); }
 .deck-contact a:hover { color: var(--pink); }
@@ -207,7 +193,7 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
   display: flex; align-items: center; gap: .35rem;
   padding: .35rem; border-radius: 999px;
   background: var(--white); color: var(--claret);
-  box-shadow: 0 10px 30px -10px rgba(103, 6, 38, .4);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .3);
 }
 .deck-btn {
   font: inherit; font-weight: 500; min-width: 2.6rem; height: 2.6rem; padding: 0 .7rem;
@@ -217,7 +203,7 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .deck-btn:hover { background: var(--claret); color: var(--white); }
 .deck-timer { font-variant-numeric: tabular-nums; min-width: 4rem; }
 .deck-timer[aria-pressed="true"] { background: var(--claret); color: var(--pink); }
-.deck-timer.over { background: var(--pink); }
+.deck-timer.over { background: #ff3b3b; color: #fff; border-color: #ff3b3b; }
 .deck-fs { display: grid; place-items: center; padding: 0; width: 2.6rem; }
 .deck-fs[aria-pressed="true"] { background: var(--claret); color: var(--pink); }
 .deck-count { font-size: .9rem; font-variant-numeric: tabular-nums; padding: 0 .4rem; }
@@ -230,6 +216,7 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
   .slide-intro, .slide-project { grid-template-columns: 1fr; }
   .deck-img { height: 46vh; }
   .deck-collage { height: 70vh; }
-  .intro-visual .bizcard { margin-top: -15%; }
-  .bizcard { transform: none; }
+  .slide-fact, .slide-intro { grid-template-columns: 1fr; }
+  .reel-tall { height: 60vh; }
+  .reel-row { height: 60vh; }
 }
