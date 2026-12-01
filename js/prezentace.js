@@ -46,6 +46,19 @@
   // dvojklik vrátí časomíru na 5:00
   timerBtn.addEventListener("dblclick", () => { left = 300; show(); });
 
+  /* celá obrazovka */
+  const fsBtn = document.querySelector('[data-deck="fullscreen"]');
+  const toggleFs = () => {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+  };
+  fsBtn?.addEventListener("click", toggleFs);
+  document.addEventListener("fullscreenchange", () => {
+    fsBtn?.setAttribute("aria-pressed", document.fullscreenElement ? "true" : "false");
+    // po přepnutí zůstat na stejném slidu
+    slides[current].scrollIntoView({ behavior: "auto" });
+  });
+
   document.querySelector('[data-deck="prev"]').addEventListener("click", () => go(current - 1));
   document.querySelector('[data-deck="next"]').addEventListener("click", () => go(current + 1));
 
@@ -58,8 +71,6 @@
     } else if (e.key === "Home") { e.preventDefault(); go(0); }
     else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
     else if (e.key.toLowerCase() === "t") toggleTimer();
-    else if (e.key.toLowerCase() === "f") {
-      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
-    }
+    else if (e.key.toLowerCase() === "f") toggleFs();
   });
 })();
