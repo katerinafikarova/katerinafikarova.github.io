@@ -15,6 +15,7 @@
       entries.forEach((e) => {
         if (e.isIntersecting) {
           current = slides.indexOf(e.target);
+          e.target.classList.add("is-in");
           currentEl.textContent = current + 1;
         }
       });
