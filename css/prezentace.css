@@ -61,7 +61,22 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .handshake-note figcaption { display: grid; gap: .5rem; font-size: clamp(1rem, 1.45vw, 1.35rem); line-height: 1.35; }
 .handshake-note small { font-size: .75rem; color: var(--muted); }
 
+/* úvod: fotka + vizitka přes ni */
+.intro-visual { display: grid; align-content: center; min-width: 0; }
+.intro-photo {
+  margin: 0; width: min(72%, 25rem); aspect-ratio: 1; justify-self: start; border-radius: var(--r-xl); overflow: hidden;
+  transform: rotate(4deg); box-shadow: 0 30px 60px -20px rgba(103, 6, 38, .45);
+}
+.intro-photo img { width: 100%; height: 100%; object-fit: cover; }
+.intro-visual .bizcard { width: min(78%, 27rem); justify-self: end; margin-top: -24%; z-index: 1; }
+
 /* --- 2–4: projekty --- */
+.deck-collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr); gap: .75rem; height: min(78vh, 52rem); min-width: 0; }
+.deck-collage .deck-img { height: auto; min-height: 0; border-radius: var(--r-lg); }
+.deck-collage > :first-child { grid-column: 1 / -1; }
+.deck-collage-side { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: 1fr 1fr; }
+.deck-collage-side > :first-child { grid-column: 1; grid-row: 1 / -1; }
+.deck-collage-side .deck-logos { padding: clamp(1rem, 2vw, 1.75rem); }
 .slide-project { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 .slide-white { background: var(--white); }
 .slide-pink { background: var(--pink); }
@@ -214,5 +229,7 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
   html:has(.deck-page) { scroll-snap-type: none; }
   .slide-intro, .slide-project { grid-template-columns: 1fr; }
   .deck-img { height: 46vh; }
+  .deck-collage { height: 70vh; }
+  .intro-visual .bizcard { margin-top: -15%; }
   .bizcard { transform: none; }
 }
