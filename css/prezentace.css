@@ -49,9 +49,15 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .bizcard-claim { margin: 0; align-self: end; font-size: clamp(1rem, 1.6vw, 1.4rem); font-weight: 500; line-height: 1.2; max-width: 20ch; }
 .bizcard-contact { margin: 0; font-size: clamp(.72rem, .95vw, .9rem); color: var(--muted); line-height: 1.5; }
 
-.handshake h1 { font-size: clamp(3rem, 6.4vw, 6.5rem); margin-bottom: clamp(1rem, 3vh, 2rem); }
-.handshake-text { font-size: clamp(1.25rem, 2.1vw, 2rem); line-height: 1.35; letter-spacing: -0.01em; max-width: 28ch; margin: 0 0 1em; }
+.handshake h1 { font-size: clamp(2.8rem, 5.4vw, 5.6rem); margin-bottom: clamp(.8rem, 2.4vh, 1.6rem); }
+.handshake-text { font-size: clamp(1.2rem, 1.9vw, 1.85rem); line-height: 1.32; letter-spacing: -0.01em; max-width: 30ch; margin: 0 0 .8em; }
 .handshake-text strong { font-weight: 600; }
+.handshake-note {
+  display: flex; align-items: flex-start; gap: .9rem; margin: 0; max-width: 36ch;
+  padding: .9rem 1.1rem; border-radius: var(--r-md); background: rgba(255, 244, 246, .75);
+  font-size: clamp(1rem, 1.45vw, 1.35rem); line-height: 1.35; color: var(--claret);
+}
+.handshake-note .star { width: 2.3rem; height: 2rem; margin-top: .15rem; }
 
 /* --- 2–4: projekty --- */
 .slide-project { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
