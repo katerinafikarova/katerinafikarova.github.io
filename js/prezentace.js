@@ -60,15 +60,27 @@
     slides[current].scrollIntoView({ behavior: "auto" });
   });
 
-  document.querySelector('[data-deck="prev"]').addEventListener("click", () => go(current - 1));
-  document.querySelector('[data-deck="next"]').addEventListener("click", () => go(current + 1));
+  // kroky uvnitř slidu (data-step): další klik nejdřív odkryje další řádek
+  const next = () => {
+    const step = slides[current].querySelector("[data-step]:not(.shown)");
+    if (step) step.classList.add("shown");
+    else go(current + 1);
+  };
+  const prev = () => {
+    const shown = slides[current].querySelectorAll("[data-step].shown");
+    if (shown.length) shown[shown.length - 1].classList.remove("shown");
+    else go(current - 1);
+  };
+
+  document.querySelector('[data-deck="prev"]').addEventListener("click", prev);
+  document.querySelector('[data-deck="next"]').addEventListener("click", next);
 
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && e.target === document.body)) {
-      e.preventDefault(); go(current + 1);
+      e.preventDefault(); next();
     } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) {
-      e.preventDefault(); go(current - 1);
+      e.preventDefault(); prev();
     } else if (e.key === "Home") { e.preventDefault(); go(0); }
     else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
     else if (e.key.toLowerCase() === "t") toggleTimer();
