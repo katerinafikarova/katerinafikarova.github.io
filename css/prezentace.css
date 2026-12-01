@@ -78,6 +78,36 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .deck-pills li { padding: .4rem 1rem; border-radius: 999px; border: 1.5px solid var(--claret); font-size: clamp(.95rem, 1.3vw, 1.2rem); font-weight: 500; }
 .deck-more { display: inline-block; margin-top: clamp(1rem, 3vh, 1.75rem); font-weight: 500; }
 
+/* GymRoom: původní → nové logo */
+.deck-logos {
+  background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: clamp(1rem, 3vh, 2rem); padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+.logo-step { width: 100%; display: grid; gap: .8rem; justify-items: center; }
+.logo-step img { width: min(100%, 30rem); height: auto; object-fit: contain; }
+.logo-label { padding: .35rem .9rem; border-radius: 999px; background: var(--white); color: var(--claret); font-size: clamp(.9rem, 1.2vw, 1.1rem); font-weight: 600; }
+.logo-arrow { color: #fec900; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; }
+
+/* Na zdraví: odkaz na AR prototyp */
+.deck-ar { margin-top: clamp(.8rem, 2vh, 1.3rem); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
+.deck-cta {
+  display: inline-flex; align-items: center; padding: .8rem 1.5rem; border-radius: 999px;
+  background: var(--claret); color: var(--white); text-decoration: none;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem); font-weight: 600;
+}
+.deck-cta:hover { background: var(--pink); color: var(--claret); }
+.deck-url { margin: 0; font-size: clamp(1rem, 1.45vw, 1.35rem); font-weight: 500; color: var(--muted); }
+.deck-ar + .deck-more { margin-top: .9rem; }
+.deck-img.has-ar { position: relative; }
+.deck-ar-on-img {
+  position: absolute; left: clamp(.75rem, 1.5vw, 1.25rem); bottom: clamp(.75rem, 1.5vw, 1.25rem); margin: 0;
+  padding: .6rem .6rem .6rem .6rem; padding-right: 1.2rem; border-radius: 999px; background: var(--white);
+  box-shadow: 0 10px 30px -10px rgba(103, 6, 38, .5);
+}
+.deck-ar-on-img { flex-wrap: nowrap; max-width: calc(100% - 1.5rem); }
+.deck-ar-on-img .deck-url { color: var(--claret); white-space: nowrap; font-size: clamp(.9rem, 1.2vw, 1.15rem); }
+.deck-ar-on-img .deck-cta { white-space: nowrap; font-size: clamp(.95rem, 1.25vw, 1.2rem); }
+
 /* --- 5: kontakt --- */
 .slide-contact { background: var(--claret); color: var(--white); justify-items: start; align-content: center; gap: clamp(1rem, 3.5vh, 2.25rem); }
 .slide-contact .deck-ant { width: clamp(5rem, 9vw, 8rem); height: clamp(4.3rem, 7.75vw, 6.9rem); background: var(--pink); }
