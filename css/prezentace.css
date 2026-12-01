@@ -53,11 +53,13 @@ html:has(.deck-page) { scroll-snap-type: y mandatory; }
 .handshake-text { font-size: clamp(1.2rem, 1.9vw, 1.85rem); line-height: 1.32; letter-spacing: -0.01em; max-width: 30ch; margin: 0 0 .8em; }
 .handshake-text strong { font-weight: 600; }
 .handshake-note {
-  display: flex; align-items: flex-start; gap: .9rem; margin: 0; max-width: 36ch;
-  padding: .9rem 1.1rem; border-radius: var(--r-md); background: rgba(255, 244, 246, .75);
-  font-size: clamp(1rem, 1.45vw, 1.35rem); line-height: 1.35; color: var(--claret);
+  display: flex; align-items: center; gap: 1.1rem; margin: 0; max-width: 40ch;
+  padding: .8rem 1.2rem .8rem .8rem; border-radius: var(--r-lg); background: var(--white);
+  color: var(--claret); box-shadow: 0 14px 30px -18px rgba(103, 6, 38, .45);
 }
-.handshake-note .star { width: 2.3rem; height: 2rem; margin-top: .15rem; }
+.handshake-note img { flex: none; width: auto; height: clamp(7rem, 17vh, 10rem); }
+.handshake-note figcaption { display: grid; gap: .5rem; font-size: clamp(1rem, 1.45vw, 1.35rem); line-height: 1.35; }
+.handshake-note small { font-size: .75rem; color: var(--muted); }
 
 /* --- 2–4: projekty --- */
 .slide-project { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
