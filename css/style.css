@@ -2,19 +2,20 @@
    Barvy a písmo — změnou hodnot tady se změní celý web
    ========================================================= */
 :root {
-  /* Identita: Ferda mravenec, práce všeho druhu. Claret + Pink */
-  --claret: #670626;
-  --pink: #ffbdc5;
+  /* Identita: Ferda mravenec, práce všeho druhu. Černá + bílá
+     (názvy proměnných zůstaly z původní bordó a růžové) */
+  --claret: #0a0a0a;
+  --pink: #ffffff;
 
-  --bg: #fff4f6;         /* světle růžový papír */
-  --panel: var(--pink);  /* úvodní panel, světlé karty */
+  --bg: #ffffff;         /* bílý papír */
+  --panel: #f0f0f0;      /* úvodní panel, světlé karty */
   --card-dark: var(--claret);
   --ink: var(--claret);  /* text */
-  --muted: #7a3344;      /* menší text (kontrast AA i na růžové) */
-  --faded: #a85a6c;      /* velký světlejší text v nadpisech */
-  --line: #f1c6ce;
+  --muted: #4d4d4d;      /* menší text (kontrast AA i na šedé) */
+  --faded: #6b6b6b;      /* velký světlejší text v nadpisech */
+  --line: #dcdcdc;
   --accent: var(--claret);
-  --on-dark: #ffd9de;    /* tlumený text na bordó */
+  --on-dark: #d4d4d4;    /* tlumený text na černé */
   --white: #ffffff;
 
   --font: "Poppins", system-ui, sans-serif;
@@ -158,13 +159,13 @@ p { margin: 0 0 1em; max-width: 62ch; }
   inset: -10%;
   z-index: -2;
   background:
-    radial-gradient(20% 26% at 60% 42%, rgba(103, 6, 38, .9), transparent 70%),
-    radial-gradient(18% 24% at 88% 16%, rgba(163, 18, 63, .8), transparent 70%),
-    radial-gradient(26% 32% at 84% 74%, #ff7f97, transparent 70%),
-    radial-gradient(22% 28% at 38% 78%, #f0647f, transparent 70%),
-    radial-gradient(24% 30% at 12% 16%, #ffe3e7, transparent 70%),
-    radial-gradient(20% 26% at 8% 70%, #ff9aac, transparent 70%),
-    var(--pink);
+    radial-gradient(20% 26% at 60% 42%, rgba(10, 10, 10, .9), transparent 70%),
+    radial-gradient(18% 24% at 88% 16%, rgba(40, 40, 40, .8), transparent 70%),
+    radial-gradient(26% 32% at 84% 74%, #8a8a8a, transparent 70%),
+    radial-gradient(22% 28% at 38% 78%, #6e6e6e, transparent 70%),
+    radial-gradient(24% 30% at 12% 16%, #ffffff, transparent 70%),
+    radial-gradient(20% 26% at 8% 70%, #b5b5b5, transparent 70%),
+    var(--panel);
   filter: blur(18px);
   animation: hero-blobs 24s ease-in-out infinite alternate;
 }
@@ -177,7 +178,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(255,189,197,.8) 0%, rgba(255,189,197,.4) 30%, rgba(255,189,197,0) 52%);
+    linear-gradient(90deg, rgba(240,240,240,.85) 0%, rgba(240,240,240,.45) 30%, rgba(240,240,240,0) 52%);
 }
 .hero-inner {
   flex: 1;
@@ -203,7 +204,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   box-shadow: 0 0 0 4px rgba(255,255,255,.85);
 }
 .hero-card img { width: 100%; height: 100%; object-fit: cover; }
-.hero-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(103,6,38,.25), rgba(103,6,38,0) 35%, rgba(103,6,38,.8)); }
+.hero-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.25), rgba(10,10,10,0) 35%, rgba(10,10,10,.8)); }
 /* štítky na fotkách: bílý podklad, aby byly čitelné na jakémkoli obrázku */
 .card .pill, .service .pill, .hero-card .pill { background: var(--white); border-color: var(--white); color: var(--claret); }
 .hero-card .pill { position: absolute; top: .9rem; left: .9rem; z-index: 1; }
@@ -278,7 +279,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 .service:nth-child(even) { margin-top: clamp(2rem, 6vw, 5rem); }
 .service img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.service.has-img::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(103,6,38,.1), rgba(103,6,38,0) 30%, rgba(103,6,38,.82)); }
+.service.has-img::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.1), rgba(10,10,10,0) 30%, rgba(10,10,10,.82)); }
 .service.light { background: var(--panel); color: var(--ink); }
 .service .pill { align-self: flex-start; }
 .service h3 { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin-top: .6rem; }
@@ -327,7 +328,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   isolation: isolate;
 }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(103,6,38,.3), rgba(103,6,38,0) 28%, rgba(103,6,38,0) 50%, rgba(103,6,38,.85)); }
+.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,10,.3), rgba(10,10,10,0) 28%, rgba(10,10,10,0) 50%, rgba(10,10,10,.85)); }
 .card:hover { color: var(--white); }
 .card:hover img { transform: scale(1.035); }
 .card-top { position: absolute; top: 1.1rem; left: 1.1rem; right: 1.1rem; display: flex; gap: .4rem; flex-wrap: wrap; }
@@ -482,7 +483,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   flex-wrap: wrap;
   margin-top: clamp(3rem, 8vw, 5rem);
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(255,189,197,.3);
+  border-top: 1px solid rgba(255,255,255,.3);
   color: var(--on-dark);
   font-size: .75rem;
 }
@@ -506,7 +507,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .hero { margin-top: -7rem; padding-top: 7rem; min-height: 0; }
   .hero-inner { flex-direction: column; padding-top: 1.5rem; }
   .hero-card { width: 100%; max-width: 360px; aspect-ratio: 16 / 9; }
-  .hero::before { background: linear-gradient(180deg, rgba(255,189,197,.92) 0%, rgba(255,189,197,.7) 45%, rgba(255,189,197,.35) 100%); }
+  .hero::before { background: linear-gradient(180deg, rgba(240,240,240,.92) 0%, rgba(240,240,240,.7) 45%, rgba(240,240,240,.35) 100%); }
   .giant { margin-top: 2rem; }
 
   .intro-text, .intro-note { margin-right: 0; }
@@ -603,7 +604,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 .teaser-dot {
   flex: none; width: .55rem; height: .55rem; border-radius: 50%;
-  background: var(--pink); box-shadow: 0 0 0 0 rgba(255, 189, 197, .7);
+  background: var(--pink); box-shadow: 0 0 0 0 rgba(255, 255, 255, .7);
   animation: teaser-pulse 1.8s ease-out infinite;
 }
 .teaser-track { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 92%, transparent); }
@@ -614,8 +615,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .teaser-run .sep { flex: none; width: .35rem; height: .35rem; border-radius: 50%; background: var(--pink); }
 @keyframes teaser-run { to { transform: translateX(-100%); } }
 @keyframes teaser-pulse {
-  70% { box-shadow: 0 0 0 .55rem rgba(255, 189, 197, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 189, 197, 0); }
+  70% { box-shadow: 0 0 0 .55rem rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
