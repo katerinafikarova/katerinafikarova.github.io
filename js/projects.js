@@ -322,6 +322,16 @@ window.PROJECTS = [
   Odkaz na příspěvek z LinkedInu: u příspěvku klikni na „…“ → „Kopírovat odkaz na příspěvek“.
 */
 window.POSTS = [
+  { kind: "linkedin", date: "2026-12-01", project: "na-zdravi-smichove",
+    title: "Díky, Staropramene",
+    text: "Pivovar o soutěži: první místo pro náš návrh mostu přes ulici Svornosti. Prototyp si můžete vyzkoušet sami.",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7533200228938571776/",
+    img: "images/posty/7533200228938571776.webp", size: [853, 853] },
+  { kind: "linkedin", date: "2026-11-26", project: "na-zdravi-smichove",
+    title: "Týden s trofejí",
+    text: "Loni to začalo nevinným komentářem na LinkedInu, letos z toho bylo první místo na POPAI DAY 2026.",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7531726874675220480/",
+    img: "images/posty/7531726874675220480.webp", size: [1200, 800] },
   { kind: "instagram", date: "2026-11-24", by: "VŠKK", project: "na-zdravi-smichove",
     title: "Studentky VŠKK vítězkami POPAI Student Award 2026",
     text: "Škola o našem vítězství: 20. ročník, skoro 90 projektů a AR zážitek, ve kterém si přiťuknete se sládkem.",

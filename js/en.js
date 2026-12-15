@@ -120,6 +120,14 @@ window.EN = {
   },
 
   posts: {
+    "https://www.linkedin.com/feed/update/urn:li:activity:7533200228938571776/": {
+      title: "Thank you, Staropramen",
+      text: "The brewery on the competition: first place for our design of the bridge over Svornosti Street. You can try the prototype yourself.",
+    },
+    "https://www.linkedin.com/feed/update/urn:li:activity:7531726874675220480/": {
+      title: "A week with the trophy",
+      text: "Last year it started with an innocent LinkedIn comment. This year it became first place at POPAI DAY 2026.",
+    },
     "https://www.instagram.com/p/DgIDd8tpXik/": {
       title: "VŠKK students win POPAI Student Award 2026",
       text: "Our school on the win: the 20th edition, almost 90 entries and an AR experience where you clink glasses with the brewer.",
